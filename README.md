@@ -1,0 +1,1 @@
+# mink-paper-assets
