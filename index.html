@@ -210,25 +210,24 @@
     flex-shrink: 0;
   }
 
-  /* Page 2: Compact Near-Square 31-Day Habit Tracker */
+  /* Page 2: Comfortable Near-Square 31-Day Habit Tracker */
   .habit-table-wrap {
     border: 1px solid var(--line-light);
     border-radius: 6px;
     background: #FFFDFB;
     overflow: hidden;
-    margin-bottom: 12px;
-    width: fit-content;
-    max-width: 100%;
+    margin-bottom: 14px;
+    width: 100%;
   }
   .habit-header, .habit-row {
     display: grid;
-    grid-template-columns: 76px repeat(31, 3.6mm);
+    grid-template-columns: 41.2mm repeat(31, 4.8mm);
     align-items: stretch;
   }
   .habit-header {
     background-color: var(--accent-aqua-soft);
     color: #26494B;
-    font-size: 7px;
+    font-size: 7.5px;
     font-weight: 600;
     border-bottom: 1px solid var(--line-light);
   }
@@ -237,33 +236,33 @@
     align-items: center;
     justify-content: center;
     border-right: 1px solid var(--line-light);
-    padding: 3px 0;
+    padding: 4px 0;
   }
   .habit-header div:last-child, .habit-row div:last-child {
     border-right: none;
   }
   .habit-header div:first-child, .habit-row div:first-child {
     justify-content: flex-start;
-    padding-left: 7px;
-    font-size: 8.5px;
+    padding-left: 8px;
+    font-size: 9px;
     font-weight: 600;
     color: var(--ink-muted);
   }
   .habit-row {
     border-bottom: 1px solid var(--line-light);
-    height: 3.6mm;
+    height: 4.8mm;
   }
   .habit-row:last-child { border-bottom: none; }
 
   .habit-bottom-grid {
     display: grid;
-    grid-template-columns: 1fr 1.2fr;
+    grid-template-columns: 1fr 1.35fr;
     gap: 12px;
   }
   .vibe-list {
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 8px;
     padding-top: 2px;
   }
   .vibe-item {
@@ -274,7 +273,7 @@
   }
   .note-lines div {
     border-bottom: 1px solid var(--line-light);
-    height: 20px;
+    height: 22px;
   }
 
   /* Page 3: Daily Focus & Time Block */
@@ -452,13 +451,13 @@
       </div>
     `;
 
-    // Page 2: 31-Day Habit Tracker (11 rows, near-square 3.6mm cells)
+    // Page 2: 31-Day Habit Tracker (9 rows, 4.8mm near-square cells)
     const dayNums = Array.from({ length: 31 }, (_, i) => `<div>${i + 1}</div>`).join('');
-    const habitRows = Array.from({ length: 11 }, (_, idx) => {
+    const habitRows = Array.from({ length: 9 }, () => {
       const cells = Array.from({ length: 31 }, () => `<div></div>`).join('');
       return `
         <div class="habit-row">
-          <div>#${idx + 1}</div>
+          <div></div>
           ${cells}
         </div>
       `;
