@@ -18,6 +18,7 @@
     --line-light: #E5DFD7;
     --page-w: 210mm;
     --page-h: 297mm;
+    --print-w: 190mm;
   }
 
   * {
@@ -83,6 +84,11 @@
   }
   .page:last-child { page-break-after: auto; break-after: auto; }
 
+  .page-main {
+    display: flex;
+    flex-direction: column;
+  }
+
   .top-bar {
     display: flex;
     justify-content: space-between;
@@ -121,7 +127,7 @@
     grid-template-columns: repeat(7, 1fr);
     border-top: 1px solid var(--accent-aqua);
     border-left: 1px solid var(--line-light);
-    margin-bottom: 9px;
+    margin-bottom: 10px;
   }
   .dow {
     background-color: var(--accent-aqua-soft);
@@ -156,12 +162,8 @@
     color: transparent;
   }
 
-  .notes-box {
-    border: 1px solid var(--line-light);
-    border-left: 3px solid var(--accent-aqua);
-    background-color: #FFFDFB;
-    border-radius: 4px;
-    padding: 7px 11px;
+  .notes-section {
+    padding: 2px 2px 0;
   }
   .notes-title {
     font-size: 9px;
@@ -169,17 +171,16 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--accent-aqua-deep);
-    margin-bottom: 3px;
+    margin-bottom: 4px;
   }
   .note-lines div {
     border-bottom: 1px solid var(--line-light);
-    height: 17px;
+    height: 19px;
   }
 
   .footer {
-    margin-top: 7px;
-    padding-top: 6px;
-    border-top: 1px solid var(--line-light);
+    margin-top: auto;
+    padding-top: 12px;
     display: flex;
     justify-content: space-between;
     font-size: 9px;
@@ -195,7 +196,8 @@
 
   @media print {
     @page { margin: 10mm; }
-    body {
+    html, body {
+      width: auto !important;
       background: var(--bg-cream) !important;
       padding: 0 !important;
       margin: 0 !important;
@@ -204,10 +206,10 @@
     .toolbar { display: none !important; }
     .page {
       box-shadow: none !important;
-      margin: 0 !important;
+      margin: 0 auto !important;
       padding: 0 !important;
-      width: 100% !important;
-      max-width: 100% !important;
+      width: var(--print-w) !important;
+      max-width: var(--print-w) !important;
       height: auto !important;
       min-height: 0 !important;
       background-color: var(--bg-cream) !important;
@@ -264,7 +266,7 @@
 
       html += `
         <div class="page">
-          <div>
+          <div class="page-main">
             <div class="top-bar">
               <div class="month-title"><span class="aqua-badge"></span>${months[m]}</div>
               <div class="year-tag">2027 Monthly Calendar · Page ${String(m + 1).padStart(2, '0')} / 12</div>
@@ -275,9 +277,9 @@
               ${cells}
             </div>
 
-            <div class="notes-box">
+            <div class="notes-section">
               <div class="notes-title">Monthly Priorities and Notes</div>
-              <div class="note-lines"><div></div><div></div></div>
+              <div class="note-lines"><div></div><div></div><div></div></div>
             </div>
           </div>
 
@@ -301,11 +303,13 @@
       document.title = `A4 - ${baseTitle}`;
       document.documentElement.style.setProperty('--page-w', '210mm');
       document.documentElement.style.setProperty('--page-h', '297mm');
+      document.documentElement.style.setProperty('--print-w', '190mm');
       styleEl.innerHTML = '@page { size: A4 portrait; margin: 10mm; }';
     } else {
       document.title = `US Letter - ${baseTitle}`;
       document.documentElement.style.setProperty('--page-w', '215.9mm');
       document.documentElement.style.setProperty('--page-h', '279.4mm');
+      document.documentElement.style.setProperty('--print-w', '195.9mm');
       styleEl.innerHTML = '@page { size: letter portrait; margin: 10mm; }';
     }
     setTimeout(() => window.print(), 150);
