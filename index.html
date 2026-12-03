@@ -210,7 +210,7 @@
     flex-shrink: 0;
   }
 
-  /* Page 2: Fitted Near-Square 31-Day Habit Tracker */
+  /* Page 2: Responsive Near-Square 31-Day Habit Tracker for A4 & US Letter */
   .habit-table-wrap {
     border: 1px solid var(--line-light);
     border-radius: 6px;
@@ -222,7 +222,7 @@
   }
   .habit-header, .habit-row {
     display: grid;
-    grid-template-columns: 48mm repeat(31, 4.5mm);
+    grid-template-columns: 46mm repeat(31, minmax(0, 1fr));
     align-items: stretch;
   }
   .habit-header {
@@ -252,7 +252,7 @@
   }
   .habit-row {
     border-bottom: 1px solid var(--line-light);
-    height: 4.5mm;
+    height: 4.7mm;
   }
   .habit-row:last-child { border-bottom: none; }
 
@@ -337,8 +337,8 @@
 
   @media screen and (max-width: 820px) {
     .page { width: 100%; min-height: auto; padding: 16px 10px; }
-    .habit-header, .habit-row { grid-template-columns: 64px repeat(31, 8px); }
-    .habit-row { height: 8px; }
+    .habit-header, .habit-row { grid-template-columns: 64px repeat(31, minmax(0, 1fr)); }
+    .habit-row { height: 12px; }
     .toolbar span { display: none; }
   }
 
@@ -453,7 +453,7 @@
       </div>
     `;
 
-    // Page 2: 31-Day Habit Tracker (11 rows, 4.5mm near-square cells, fitted within print width)
+    // Page 2: 31-Day Habit Tracker (11 rows, even 1fr columns for both A4 & US Letter)
     const dayNums = Array.from({ length: 31 }, (_, i) => `<div>${i + 1}</div>`).join('');
     const habitRows = Array.from({ length: 11 }, () => {
       const cells = Array.from({ length: 31 }, () => `<div></div>`).join('');
