@@ -210,7 +210,7 @@
     flex-shrink: 0;
   }
 
-  /* Page 2: Comfortable Near-Square 31-Day Habit Tracker */
+  /* Page 2: Fitted Near-Square 31-Day Habit Tracker */
   .habit-table-wrap {
     border: 1px solid var(--line-light);
     border-radius: 6px;
@@ -218,16 +218,17 @@
     overflow: hidden;
     margin-bottom: 14px;
     width: 100%;
+    max-width: 100%;
   }
   .habit-header, .habit-row {
     display: grid;
-    grid-template-columns: 41.2mm repeat(31, 4.8mm);
+    grid-template-columns: 48mm repeat(31, 4.5mm);
     align-items: stretch;
   }
   .habit-header {
     background-color: var(--accent-aqua-soft);
     color: #26494B;
-    font-size: 7.5px;
+    font-size: 7px;
     font-weight: 600;
     border-bottom: 1px solid var(--line-light);
   }
@@ -237,6 +238,7 @@
     justify-content: center;
     border-right: 1px solid var(--line-light);
     padding: 4px 0;
+    min-width: 0;
   }
   .habit-header div:last-child, .habit-row div:last-child {
     border-right: none;
@@ -244,13 +246,13 @@
   .habit-header div:first-child, .habit-row div:first-child {
     justify-content: flex-start;
     padding-left: 8px;
-    font-size: 9px;
+    font-size: 8.5px;
     font-weight: 600;
     color: var(--ink-muted);
   }
   .habit-row {
     border-bottom: 1px solid var(--line-light);
-    height: 4.8mm;
+    height: 4.5mm;
   }
   .habit-row:last-child { border-bottom: none; }
 
@@ -451,9 +453,9 @@
       </div>
     `;
 
-    // Page 2: 31-Day Habit Tracker (9 rows, 4.8mm near-square cells)
+    // Page 2: 31-Day Habit Tracker (11 rows, 4.5mm near-square cells, fitted within print width)
     const dayNums = Array.from({ length: 31 }, (_, i) => `<div>${i + 1}</div>`).join('');
-    const habitRows = Array.from({ length: 9 }, () => {
+    const habitRows = Array.from({ length: 11 }, () => {
       const cells = Array.from({ length: 31 }, () => `<div></div>`).join('');
       return `
         <div class="habit-row">
