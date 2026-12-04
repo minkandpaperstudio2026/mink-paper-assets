@@ -92,7 +92,7 @@
     flex: 1;
   }
 
-  /* ~1/5 page semi-transparent smooth single-stroke cat art overlapping cleanly */
+  /* ~1/5 page semi-transparent continuous loop-line cat art */
   .cat-art-bg {
     position: absolute;
     width: 92mm;
@@ -403,28 +403,31 @@
     'Medication / Care'
   ];
 
-  // Single continuous smooth Bezier path per cat (no sharp corners, no face features)
-  const smoothCat1 = `
-    <svg viewBox="0 0 240 240" fill="none" stroke="#8F6E29" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M84 196 C62 194 58 158 70 118 C78 92 88 76 86 58 C84 44 92 38 98 48 C108 46 120 48 128 52 C134 40 144 44 142 60 C150 78 152 118 144 156 C138 182 122 196 98 194 C90 194 84 188 88 176 C92 162 110 156 120 168 C128 178 122 192 108 194 C132 194 156 188 174 172 C194 154 198 118 184 98 C174 84 160 92 168 112 C174 126 188 120 186 106"/>
+  // Page 1: Walking cat facing left with raised curled tail & delicate loop details
+  const catPose1 = `
+    <svg viewBox="0 0 240 240" fill="none" stroke="#8F6E29" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M188 76 C172 86 154 74 156 54 C158 34 182 28 196 42 C210 56 202 82 182 88 C166 92 162 84 162 102 C162 114 146 116 126 112 C104 108 86 114 74 120 C62 126 56 114 68 112 C76 110 74 120 66 116 C60 112 58 98 54 88 C50 78 44 82 42 92 C40 100 48 98 46 90 C44 84 36 86 32 94 C28 102 22 102 22 108 C22 114 32 118 40 124 C48 130 52 144 48 162 C44 178 36 194 26 200 C18 204 20 212 30 210 C42 208 54 192 62 174 C70 156 72 138 66 138 C60 138 62 154 72 162 C82 170 84 190 74 202 C68 208 72 214 82 210 C92 206 94 186 102 174 C112 160 132 160 144 172 C154 182 152 198 140 206 C132 210 124 206 128 200 C132 194 146 204 158 206 C170 208 178 196 174 180 C170 162 166 144 150 138 C134 132 124 146 132 162 C138 176 154 190 152 200 C150 206 158 210 166 204"/>
     </svg>
   `;
 
-  const smoothCat2 = `
-    <svg viewBox="0 0 240 240" fill="none" stroke="#8F6E29" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M24 176 C44 174 62 172 72 166 C82 132 104 102 134 102 C160 102 176 122 178 154 C180 168 172 176 164 174 C158 172 158 156 154 146 C136 144 116 144 102 148 C94 162 86 174 76 176 C84 150 86 128 82 114 C78 102 88 96 94 106 C104 104 114 106 122 110 C128 98 138 102 134 118 C150 116 168 114 178 112 C192 86 212 82 214 104 C216 122 198 128 188 118"/>
+  // Page 2: Seated cat looking up-right with crossed loop tail
+  const catPose2 = `
+    <svg viewBox="0 0 240 240" fill="none" stroke="#8F6E29" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M112 134 C108 112 96 96 76 96 C58 96 48 112 36 122 C24 132 14 120 18 104 C22 88 40 84 56 96 C74 110 86 132 90 162 C94 192 114 214 144 216 C174 218 198 196 198 168 C198 144 178 130 158 136 C144 140 138 152 142 158 C144 144 162 132 180 142 C196 150 206 132 202 112 C198 94 190 82 196 72 C202 62 214 54 214 44 C214 36 204 38 196 36 C188 34 180 30 174 36 C168 42 176 48 176 40 C176 32 164 22 158 20 C152 18 152 34 156 52 C160 70 164 82 152 94 C138 108 112 116 102 136 C90 160 96 196 124 210 C150 222 184 214 196 206 C202 202 198 196 188 196 C178 196 174 180 176 164 C178 150 188 142 194 134"/>
     </svg>
   `;
 
-  const smoothCat3 = `
-    <svg viewBox="0 0 240 240" fill="none" stroke="#8F6E29" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M52 188 C76 188 92 164 104 126 C112 100 122 82 126 60 C124 44 134 38 140 50 C156 50 172 58 176 70 C180 82 166 90 152 86 C142 112 144 150 134 188 C158 192 188 182 194 154 C200 128 182 106 168 114 C158 120 164 136 176 132 C184 130 188 120 184 112"/>
+  // Page 3: Stretching cat bowing left with arched back & tall curled tail
+  const catPose3 = `
+    <svg viewBox="0 0 240 240" fill="none" stroke="#8F6E29" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M168 74 C150 62 144 38 158 22 C172 8 198 12 210 30 C222 48 216 80 196 98 C178 114 156 112 142 124 C128 136 130 158 142 174 C152 186 156 198 146 206 C138 212 124 208 124 202 C124 196 136 200 146 198 C158 196 174 184 180 170 C186 156 172 148 174 136 C176 124 192 118 192 104 C192 88 172 78 150 82 C126 86 112 104 112 128 C112 148 106 162 94 166 C84 170 82 178 88 178 C94 178 92 168 86 164 C80 160 80 144 76 136 C72 128 68 134 64 142 C60 150 50 144 42 144 C34 144 32 152 24 156 C16 160 20 172 32 178 C44 184 58 184 58 192 C58 200 40 208 18 214"/>
     </svg>
   `;
 
-  const smoothCat4 = `
-    <svg viewBox="0 0 240 240" fill="none" stroke="#8F6E29" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M46 166 C40 120 78 90 128 92 C170 94 196 124 188 156 C180 180 134 184 96 178 C66 174 52 172 46 166 C54 152 62 138 66 124 C62 110 72 104 78 114 C88 110 100 112 110 116 C118 104 128 110 122 126 C132 146 156 154 174 142 C182 136 182 126 174 124"/>
+  // Page 4: Seated cat reaching one paw high up-right with curled tail
+  const catPose4 = `
+    <svg viewBox="0 0 240 240" fill="none" stroke="#8F6E29" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M128 182 C128 198 136 212 148 214 C158 216 162 210 154 204 C146 198 146 178 144 158 C142 138 130 124 112 124 C94 124 88 140 100 148 C112 156 132 150 140 134 C148 118 140 102 144 92 C148 82 168 80 176 62 C184 44 184 22 194 16 C202 12 208 18 202 26 C194 36 194 58 188 76 C182 94 168 102 164 118 C160 132 160 138 160 124 C160 110 150 100 142 92 C136 86 144 76 146 68 C148 60 140 56 132 58 C124 60 116 54 108 58 C102 62 110 70 110 62 C110 54 98 44 92 44 C86 44 88 58 92 72 C96 86 96 96 104 106 C112 116 106 128 90 136 C72 144 50 158 46 182 C42 206 62 222 86 220 C108 218 122 200 114 178 C106 156 82 142 64 124 C46 106 38 84 52 72 C64 62 82 72 78 86 C74 98 60 96 62 84"/>
     </svg>
   `;
 
@@ -458,7 +461,7 @@
 
     const p1 = `
       <div class="page">
-        <div class="cat-art-bg cat-pos-1">${smoothCat1}</div>
+        <div class="cat-art-bg cat-pos-1">${catPose1}</div>
         <div class="page-content">
           ${headerHTML('2027 Cat Care Overview', 1)}
           <div class="profile-grid">
@@ -496,7 +499,7 @@
 
     const p2 = `
       <div class="page">
-        <div class="cat-art-bg cat-pos-2">${smoothCat2}</div>
+        <div class="cat-art-bg cat-pos-2">${catPose2}</div>
         <div class="page-content">
           ${headerHTML('Monthly Feeding and Litter Log', 2)}
           <div class="meta-strip">
@@ -531,7 +534,7 @@
 
     const p3 = `
       <div class="page">
-        <div class="cat-art-bg cat-pos-3">${smoothCat3}</div>
+        <div class="cat-art-bg cat-pos-3">${catPose3}</div>
         <div class="page-content">
           ${headerHTML('Vet Visits and Health Log', 3)}
           <div class="meta-strip">
@@ -559,7 +562,7 @@
 
     const p4 = `
       <div class="page">
-        <div class="cat-art-bg cat-pos-4">${smoothCat4}</div>
+        <div class="cat-art-bg cat-pos-4">${catPose4}</div>
         <div class="page-content">
           ${headerHTML('Cat Sitter and Routine Guide', 4)}
           <div class="meta-strip">
