@@ -92,7 +92,7 @@
     flex: 1;
   }
 
-  /* +50% size (138mm), +20% more transparent (opacity 0.19), overlapping cleanly */
+  /* ~1/5 page semi-transparent continuous loop-line cat art overlapping cleanly */
   .cat-art-bg {
     position: absolute;
     width: 138mm;
@@ -176,7 +176,7 @@
     letter-spacing: 0.06em;
   }
 
-  /* Page 1: Wider top 2 boxes + 4 lines per month */
+  /* Page 1: Wider top 2 boxes + 6 lines per month */
   .profile-grid {
     display: grid;
     grid-template-columns: 1.45fr 1fr;
@@ -216,7 +216,7 @@
   }
   .month-lines div {
     border-bottom: 1px solid var(--line-light);
-    height: 17.5px;
+    height: 15.5px;
   }
   .month-lines div:last-child { border-bottom: none; }
 
@@ -451,11 +451,10 @@
     const monthCardsHTML = months.map(m => `
       <div class="month-card">
         <div class="month-card-head">${m} 2027</div>
-        <div class="month-lines"><div></div><div></div><div></div><div></div></div>
+        <div class="month-lines"><div></div><div></div><div></div><div></div><div></div><div></div></div>
       </div>
     `).join('');
 
-    // Page 1 uses catPose4 (swapped with Page 4)
     const p1 = `
       <div class="page">
         <div class="cat-art-bg cat-pos-1">${catPose4}</div>
@@ -557,7 +556,6 @@
       </div>
     `;
 
-    // Page 4 uses catPose1 (swapped with Page 1)
     const p4 = `
       <div class="page">
         <div class="cat-art-bg cat-pos-4">${catPose1}</div>
