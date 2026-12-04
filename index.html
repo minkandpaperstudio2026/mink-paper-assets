@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Minimalist 2027 Weekly Meal Planner and Grocery List - Mink and Paper Studio</title>
+<title>2027 Cat Care and Routine Planner - Mink and Paper Studio</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
 
@@ -11,10 +11,10 @@
     --bg-cream: #FAF8F5;
     --ink-dark: #2C2A29;
     --ink-muted: #78736E;
-    --accent-aqua: #76B8BC;
-    --accent-aqua-deep: #4E8F93;
-    --accent-aqua-soft: #E3F1F1;
-    --line-light: #E5DFD7;
+    --accent-yellow: #E6B84C;
+    --accent-yellow-deep: #A6791E;
+    --accent-yellow-soft: #FDF5DF;
+    --line-light: #E6DFD5;
     --page-w: 210mm;
     --page-h: 297mm;
     --print-w: 190mm;
@@ -63,8 +63,8 @@
     cursor: pointer;
   }
   .toolbar button.active {
-    background: var(--accent-aqua);
-    color: #1A2324;
+    background: var(--accent-yellow);
+    color: #241D0E;
   }
   .toolbar span { font-size: 12px; color: #CCC; }
 
@@ -86,9 +86,9 @@
   .top-bar {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: flex-end;
     padding: 2px 2px 10px;
-    border-bottom: 1px solid var(--accent-aqua);
+    border-bottom: 1.5px solid var(--accent-yellow);
     margin-bottom: 12px;
   }
   .page-title {
@@ -101,21 +101,44 @@
     align-items: center;
     gap: 10px;
   }
-  .aqua-badge {
+  .yellow-badge {
     width: 11px;
     height: 11px;
     border-radius: 50%;
-    background-color: var(--accent-aqua);
-    border: 1.5px solid var(--accent-aqua-deep);
+    background-color: var(--accent-yellow);
+    border: 1.5px solid var(--accent-yellow-deep);
     display: inline-block;
     flex-shrink: 0;
+  }
+  .top-right-wrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
   }
   .series-tag {
     font-size: 9.5px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--accent-aqua-deep);
+    color: var(--accent-yellow-deep);
     font-weight: 600;
+    padding-bottom: 2px;
+  }
+
+  .panel {
+    background: #FFFDFB;
+    border: 1px solid var(--line-light);
+    border-left: 3px solid var(--accent-yellow);
+    border-radius: 6px;
+    padding: 10px 12px;
+    position: relative;
+  }
+  .panel-title {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-yellow-deep);
+    margin-bottom: 7px;
   }
 
   .meta-strip {
@@ -132,142 +155,51 @@
     letter-spacing: 0.06em;
   }
 
-  .panel {
-    background: #FFFDFB;
-    border: 1px solid var(--line-light);
-    border-left: 3px solid var(--accent-aqua);
-    border-radius: 6px;
-    padding: 9px 11px;
-  }
-  .panel-title {
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent-aqua-deep);
-    margin-bottom: 6px;
-  }
-
-  /* Page 1: Weekly Meal Grid + Categorized Grocery List */
-  .meal-grocery-grid {
+  /* Page 1: Profile + 12-Month Cat Care */
+  .profile-grid {
     display: grid;
-    grid-template-columns: 1.28fr 1fr;
-    gap: 12px;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
   }
-  .meal-table {
+  .p-line {
+    border-bottom: 1px solid var(--line-light);
+    height: 20px;
+    font-size: 9px;
+    color: var(--ink-muted);
+    display: flex;
+    align-items: center;
+  }
+  .p-line:last-child { border-bottom: none; }
+
+  .months-12-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+  }
+  .month-card {
     background: #FFFDFB;
     border: 1px solid var(--line-light);
     border-radius: 6px;
     overflow: hidden;
   }
-  .m-head, .m-row {
-    display: grid;
-    grid-template-columns: 48px repeat(4, 1fr);
-    align-items: stretch;
-  }
-  .m-head {
-    background-color: var(--accent-aqua-soft);
-    color: #26494B;
-    font-size: 8px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    border-bottom: 1px solid var(--line-light);
-  }
-  .m-head div, .m-row div {
-    border-right: 1px solid var(--line-light);
-    padding: 5px 6px;
-    min-width: 0;
-  }
-  .m-head div:last-child, .m-row div:last-child { border-right: none; }
-  .m-row {
-    border-bottom: 1px solid var(--line-light);
-    height: 29.2mm;
-  }
-  .m-row:last-child { border-bottom: none; }
-  .m-day {
-    background: #F4F9F9;
-    color: #26494B;
+  .month-card-head {
+    background-color: var(--accent-yellow-soft);
+    color: #5E430D;
     font-size: 9px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .grocery-col {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }
-  .g-item {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    border-bottom: 1px solid var(--line-light);
-    height: 18px;
-  }
-  .g-item:last-child { border-bottom: none; }
-  .sq-check {
-    width: 10px;
-    height: 10px;
-    border: 1px solid var(--accent-aqua-deep);
-    border-radius: 2px;
-    flex-shrink: 0;
-  }
-
-  /* Page 2: Kitchen Inventory */
-  .inv-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 12px;
-  }
-  .inv-lines div {
-    border-bottom: 1px solid var(--line-light);
-    height: 22.5px;
-  }
-  .inv-lines div:last-child { border-bottom: none; }
-
-  /* Page 3: Go-To Meals & Recipes */
-  .recipe-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-  .recipe-card {
-    background: #FFFDFB;
-    border: 1px solid var(--line-light);
-    border-left: 3.5px solid var(--accent-aqua);
-    border-radius: 6px;
-    padding: 10px 12px;
-  }
-  .field-line {
-    border-bottom: 1px solid var(--line-light);
-    padding-bottom: 3px;
-    font-size: 8.5px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    color: var(--ink-muted);
-    height: 20px;
-    display: flex;
-    align-items: flex-end;
-    margin-bottom: 5px;
-  }
-  .r-sub {
-    font-size: 8.5px;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--accent-aqua-deep);
-    margin: 5px 0 2px;
-  }
-  .r-lines div {
+    padding: 4px 8px;
     border-bottom: 1px solid var(--line-light);
-    height: 19px;
   }
+  .month-lines div {
+    border-bottom: 1px solid var(--line-light);
+    height: 18px;
+  }
+  .month-lines div:last-child { border-bottom: none; }
 
-  /* Page 4: Monthly Meal Log & Prep */
+  /* Page 2: Monthly Feeding & Litter Log */
   .log-card {
     background: #FFFDFB;
     border: 1px solid var(--line-light);
@@ -281,8 +213,8 @@
     align-items: stretch;
   }
   .log-head {
-    background-color: var(--accent-aqua-soft);
-    color: #26494B;
+    background-color: var(--accent-yellow-soft);
+    color: #5E430D;
     font-size: 7px;
     font-weight: 600;
     border-bottom: 1px solid var(--line-light);
@@ -309,22 +241,63 @@
   }
   .log-row:last-child { border-bottom: none; }
 
-  .bottom-two {
+  .two-col {
     display: grid;
-    grid-template-columns: 1fr 1.25fr;
+    grid-template-columns: 1fr 1fr;
     gap: 12px;
   }
-  .prep-line {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    border-bottom: 1px solid var(--line-light);
-    height: 22px;
-  }
-  .prep-line:last-child { border-bottom: none; }
   .note-lines div {
     border-bottom: 1px solid var(--line-light);
     height: 22px;
+  }
+
+  /* Page 3: Vet Visits & Health Log */
+  .table-card {
+    background: #FFFDFB;
+    border: 1px solid var(--line-light);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .t-head, .t-row {
+    display: grid;
+    grid-template-columns: 54px 1.25fr 1fr 1fr 64px;
+    align-items: center;
+  }
+  .t-head {
+    background-color: var(--accent-yellow-soft);
+    color: #5E430D;
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--line-light);
+  }
+  .t-head div, .t-row div {
+    padding: 5.5px 7px;
+    border-right: 1px solid var(--line-light);
+    font-size: 9.5px;
+  }
+  .t-head div:last-child, .t-row div:last-child { border-right: none; }
+  .t-row {
+    border-bottom: 1px solid var(--line-light);
+    height: 8.6mm;
+  }
+  .t-row:last-child { border-bottom: none; }
+
+  /* Page 4: Cat Sitter & Routine Guide */
+  .sitter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .cat-doodle-corner {
+    position: absolute;
+    right: 12px;
+    bottom: 8px;
+    opacity: 0.85;
+    pointer-events: none;
   }
 
   .footer {
@@ -374,7 +347,7 @@
 <body>
 
 <div class="toolbar">
-  <span>Export 2027 Meal & Grocery PDF:</span>
+  <span>Export 2027 Cat Care PDF:</span>
   <button id="btn-a4" class="active" onclick="printSize('A4')">1. Save A4 PDF</button>
   <button id="btn-letter" onclick="printSize('Letter')">2. Save US Letter PDF</button>
 </div>
@@ -383,34 +356,68 @@
 
 <script id="dynamic-page-size"></script>
 <script>
-  const baseTitle = 'Minimalist 2027 Weekly Meal Planner and Grocery List - Mink and Paper Studio';
-  const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-  const groceryCats = [
-    { title: 'Produce', rows: 5 },
-    { title: 'Protein and Seafood', rows: 4 },
-    { title: 'Dairy and Eggs', rows: 3 },
-    { title: 'Pantry and Dry Goods', rows: 4 },
-    { title: 'Household and Extras', rows: 3 }
-  ];
-  const invSections = [
-    { title: 'Fridge Inventory', rows: 9 },
-    { title: 'Freezer Inventory', rows: 9 },
-    { title: 'Pantry and Dry Goods', rows: 9 },
-    { title: 'Restock Soon List', rows: 9 }
-  ];
-  const logRows = [
-    'Home-Cooked',
-    'Takeout / Delivery',
-    'Dining Out',
-    'Meal Prep',
-    'Leftovers / Quick'
+  const baseTitle = '2027 Cat Care and Routine Planner';
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const careRows = [
+    'Morning Meal',
+    'Evening Meal',
+    'Fresh Water',
+    'Supplements',
+    'Litter Box Clean',
+    'Play and Grooming',
+    'Medication / Care'
   ];
 
-  function headerHTML(title, pageNum) {
+  // Minimalist fine-line cat SVGs
+  const catHeadSVG = `
+    <svg width="34" height="28" viewBox="0 0 64 52" fill="none" stroke="#4A453F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 26 L13 10 L25 18 Q32 16 39 18 L51 10 L48 26 C52 34 46 44 32 44 C18 44 12 34 16 26 Z" fill="#FDF5DF"/>
+      <circle cx="25" cy="28" r="1.6" fill="#4A453F" stroke="none"/>
+      <circle cx="39" cy="28" r="1.6" fill="#4A453F" stroke="none"/>
+      <path d="M30 33 L34 33 L32 35.5 Z" fill="#E6B84C" stroke="none"/>
+      <path d="M28 37 Q32 40 36 37"/>
+      <path d="M9 28 L17 29 M9 33 L17 32 M55 28 L47 29 M55 33 L47 32"/>
+    </svg>
+  `;
+
+  const catSittingSVG = `
+    <svg width="52" height="48" viewBox="0 0 90 84" fill="none" stroke="#4A453F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M34 28 L31 15 L41 21 Q46 20 51 21 L61 15 L58 28 C61 33 58 40 46 40 C34 40 31 33 34 28 Z" fill="#FDF5DF"/>
+      <path d="M36 40 C30 50 29 66 35 72 L57 72 C63 66 62 50 56 40" fill="#FFFDFB"/>
+      <path d="M58 68 C70 68 74 58 68 52 C64 48 61 53 65 57"/>
+      <path d="M40 29 Q42 27 44 29 M48 29 Q50 27 52 29"/>
+      <path d="M45 33 L47 33 L46 34.5 Z" fill="#E6B84C" stroke="none"/>
+    </svg>
+  `;
+
+  const catStretchSVG = `
+    <svg width="78" height="42" viewBox="0 0 130 70" fill="none" stroke="#4A453F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M26 42 L23 31 L32 36 Q37 35 42 36 L49 30 L48 41 C54 36 68 32 86 35 C95 36 101 44 102 56 L92 56 L90 47 L52 49 L44 56 L22 56 L31 48 C27 46 25 44 26 42 Z" fill="#FDF5DF"/>
+      <path d="M98 37 C107 26 116 25 119 31"/>
+      <circle cx="33" cy="42" r="1.4" fill="#4A453F" stroke="none"/>
+      <circle cx="42" cy="42" r="1.4" fill="#4A453F" stroke="none"/>
+    </svg>
+  `;
+
+  const catSleepingSVG = `
+    <svg width="82" height="44" viewBox="0 0 136 72" fill="none" stroke="#4A453F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M26 52 C24 34 46 24 76 26 C100 28 114 38 110 52 C106 60 30 60 26 52 Z" fill="#FDF5DF"/>
+      <path d="M36 42 L34 31 L43 37 Q48 36 53 37 L61 31 L59 42"/>
+      <path d="M41 44 Q44 46 47 44 M50 44 Q53 46 56 44"/>
+      <path d="M68 54 C84 56 98 54 104 48"/>
+      <circle cx="94" cy="18" r="2.2" fill="#E6B84C" stroke="none"/>
+      <circle cx="103" cy="12" r="1.6" fill="#E6B84C" stroke="none"/>
+    </svg>
+  `;
+
+  function headerHTML(title, pageNum, doodle) {
     return `
       <div class="top-bar">
-        <div class="page-title"><span class="aqua-badge"></span>${title}</div>
-        <div class="series-tag">2027 Aqua Splash Edition · Page 0${pageNum} / 04</div>
+        <div class="page-title"><span class="yellow-badge"></span>${title}</div>
+        <div class="top-right-wrap">
+          <div class="series-tag">2027 Cat Series · Page 0${pageNum} / 04</div>
+          ${doodle}
+        </div>
       </div>
     `;
   }
@@ -427,104 +434,44 @@
   function renderPlanner() {
     const container = document.getElementById('planner-container');
 
-    // Page 1: Weekly Meal Planner & Categorized Grocery List
-    const mealRowsHTML = days.map(d => `
-      <div class="m-row">
-        <div class="m-day">${d}</div>
-        <div></div><div></div><div></div><div></div>
+    // Page 1: Cat Profile + 12-Month Care Overview
+    const monthCardsHTML = months.map(m => `
+      <div class="month-card">
+        <div class="month-card-head">${m} 2027</div>
+        <div class="month-lines"><div></div><div></div></div>
       </div>
     `).join('');
-
-    const groceryHTML = groceryCats.map(cat => {
-      const items = Array.from({ length: cat.rows }, () => `<div class="g-item"><span class="sq-check"></span></div>`).join('');
-      return `
-        <div class="panel">
-          <div class="panel-title">${cat.title}</div>
-          ${items}
-        </div>
-      `;
-    }).join('');
 
     const p1 = `
       <div class="page">
         <div>
-          ${headerHTML('Weekly Meal and Grocery Plan', 1)}
-          <div class="meta-strip">
-            <div class="meta-field">WEEK OF:</div>
-            <div class="meta-field">GROCERY SHOP DAY:</div>
-          </div>
-          <div class="meal-grocery-grid">
-            <div class="meal-table">
-              <div class="m-head">
-                <div>Day</div>
-                <div>Breakfast</div>
-                <div>Lunch</div>
-                <div>Dinner</div>
-                <div>Snacks</div>
-              </div>
-              ${mealRowsHTML}
+          ${headerHTML('2027 Cat Care Overview', 1, catHeadSVG)}
+          <div class="profile-grid">
+            <div class="panel">
+              <div class="panel-title">Cat Profile and Essentials</div>
+              <div class="p-line">CAT NAME(S):</div>
+              <div class="p-line">BIRTHDAY / AGE:</div>
+              <div class="p-line">MICROCHIP / ID:</div>
+              <div class="p-line">VET CLINIC AND PHONE:</div>
             </div>
-            <div class="grocery-col">${groceryHTML}</div>
+            <div class="panel">
+              <div class="panel-title">2027 Weight and Wellness Check</div>
+              <div class="p-line">Q1 WEIGHT:</div>
+              <div class="p-line">Q2 WEIGHT:</div>
+              <div class="p-line">Q3 WEIGHT:</div>
+              <div class="p-line">Q4 WEIGHT:</div>
+              <div class="cat-doodle-corner">${catSittingSVG}</div>
+            </div>
           </div>
+          <div class="months-12-grid">${monthCardsHTML}</div>
         </div>
         ${footerHTML()}
       </div>
     `;
 
-    // Page 2: Fridge, Freezer & Pantry Inventory
-    const invHTML = invSections.map(sec => {
-      const lines = Array.from({ length: sec.rows }, () => `<div></div>`).join('');
-      return `
-        <div class="panel">
-          <div class="panel-title">${sec.title}</div>
-          <div class="inv-lines">${lines}</div>
-        </div>
-      `;
-    }).join('');
-
-    const p2 = `
-      <div class="page">
-        <div>
-          ${headerHTML('Kitchen and Pantry Inventory', 2)}
-          <div class="meta-strip">
-            <div class="meta-field">UPDATED DATE:</div>
-            <div class="meta-field">USE FIRST / EXPIRING SOON:</div>
-          </div>
-          <div class="inv-grid">${invHTML}</div>
-          <div class="panel">
-            <div class="panel-title">Kitchen Notes and Portion Reminders</div>
-            <div class="inv-lines"><div></div><div></div></div>
-          </div>
-        </div>
-        ${footerHTML()}
-      </div>
-    `;
-
-    // Page 3: Go-To Meals & Favorite Recipes
-    const recipeCardsHTML = [1, 2, 3, 4].map(n => `
-      <div class="recipe-card">
-        <div class="field-line">MEAL 0${n} NAME:</div>
-        <div class="field-line">PREP / COOK TIME:</div>
-        <div class="r-sub">Key Ingredients</div>
-        <div class="r-lines"><div></div><div></div><div></div></div>
-        <div class="r-sub">Steps and Notes</div>
-        <div class="r-lines"><div></div><div></div><div></div></div>
-      </div>
-    `).join('');
-
-    const p3 = `
-      <div class="page">
-        <div>
-          ${headerHTML('Go-To Meals and Recipes', 3)}
-          <div class="recipe-grid">${recipeCardsHTML}</div>
-        </div>
-        ${footerHTML()}
-      </div>
-    `;
-
-    // Page 4: Monthly Meal Log & Prep Checklist
+    // Page 2: Monthly Feeding & Litter Log
     const dayNums = Array.from({ length: 31 }, (_, i) => `<div>${i + 1}</div>`).join('');
-    const logGridHTML = logRows.map(label => {
+    const logGridHTML = careRows.map(label => {
       const cells = Array.from({ length: 31 }, () => `<div></div>`).join('');
       return `
         <div class="log-row">
@@ -534,33 +481,101 @@
       `;
     }).join('');
 
-    const prepItems = Array.from({ length: 6 }, () => `<div class="prep-line"><span class="sq-check"></span></div>`).join('');
-    const mealNotes = Array.from({ length: 6 }, () => `<div></div>`).join('');
-
-    const p4 = `
+    const p2 = `
       <div class="page">
         <div>
-          ${headerHTML('Monthly Meal Log and Prep', 4)}
+          ${headerHTML('Monthly Feeding and Litter Log', 2, catHeadSVG)}
           <div class="meta-strip">
-            <div class="meta-field">MONTH:</div>
-            <div class="meta-field">MONTHLY FOOD FOCUS:</div>
+            <div class="meta-field">MONTH / YEAR:</div>
+            <div class="meta-field">CAT NAME(S):</div>
           </div>
           <div class="log-card">
             <div class="log-head">
-              <div>TRACKER</div>
+              <div>DAILY CARE</div>
               ${dayNums}
             </div>
             ${logGridHTML}
           </div>
-          <div class="bottom-two">
+          <div class="two-col">
             <div class="panel">
-              <div class="panel-title">Weekend Prep Checklist</div>
-              ${prepItems}
+              <div class="panel-title">Diet, Treats and Supplement Notes</div>
+              <div class="note-lines"><div></div><div></div><div></div><div></div><div></div></div>
             </div>
             <div class="panel">
-              <div class="panel-title">Cravings, Favorites and Notes</div>
-              <div class="note-lines">${mealNotes}</div>
+              <div class="panel-title">Appetite, Litter and Mood Observations</div>
+              <div class="note-lines"><div></div><div></div><div></div><div></div><div></div></div>
+              <div class="cat-doodle-corner">${catStretchSVG}</div>
             </div>
+          </div>
+        </div>
+        ${footerHTML()}
+      </div>
+    `;
+
+    // Page 3: Vet Visits & Health Log
+    const vetRows = Array.from({ length: 14 }, () => `
+      <div class="t-row"><div></div><div></div><div></div><div></div><div></div></div>
+    `).join('');
+
+    const p3 = `
+      <div class="page">
+        <div>
+          ${headerHTML('Vet Visits and Health Log', 3, catHeadSVG)}
+          <div class="meta-strip">
+            <div class="meta-field">CAT NAME(S):</div>
+            <div class="meta-field">ALLERGIES OR SENSITIVITIES:</div>
+          </div>
+          <div class="table-card">
+            <div class="t-head">
+              <div>Date</div>
+              <div>Reason or Symptoms</div>
+              <div>Clinic / Vet</div>
+              <div>Treatment / Medication</div>
+              <div>Follow-Up</div>
+            </div>
+            ${vetRows}
+          </div>
+          <div class="panel">
+            <div class="panel-title">Health Observations and Questions for Next Visit</div>
+            <div class="note-lines"><div></div><div></div><div></div><div></div></div>
+            <div class="cat-doodle-corner">${catSittingSVG}</div>
+          </div>
+        </div>
+        ${footerHTML()}
+      </div>
+    `;
+
+    // Page 4: Cat Sitter & Routine Guide
+    const p4 = `
+      <div class="page">
+        <div>
+          ${headerHTML('Cat Sitter and Routine Guide', 4, catHeadSVG)}
+          <div class="meta-strip">
+            <div class="meta-field">DATES AWAY:</div>
+            <div class="meta-field">EMERGENCY CONTACT:</div>
+          </div>
+          <div class="sitter-grid">
+            <div class="panel">
+              <div class="panel-title">Morning and Evening Feeding</div>
+              <div class="note-lines"><div></div><div></div><div></div><div></div><div></div></div>
+            </div>
+            <div class="panel">
+              <div class="panel-title">Water, Treats and Supplements</div>
+              <div class="note-lines"><div></div><div></div><div></div><div></div><div></div></div>
+            </div>
+            <div class="panel">
+              <div class="panel-title">Litter Box and Cleaning Routine</div>
+              <div class="note-lines"><div></div><div></div><div></div><div></div><div></div></div>
+            </div>
+            <div class="panel">
+              <div class="panel-title">Playtime, Hiding Spots and Habits</div>
+              <div class="note-lines"><div></div><div></div><div></div><div></div><div></div></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">Home Notes, Vet Authorization and Reminders</div>
+            <div class="note-lines"><div></div><div></div><div></div><div></div></div>
+            <div class="cat-doodle-corner">${catSleepingSVG}</div>
           </div>
         </div>
         ${footerHTML()}
