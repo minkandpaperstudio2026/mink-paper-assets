@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Minimalist 2027 Yearly Goals and Quarterly Reset Planner - Mink and Paper Studio</title>
+<title>Minimalist 2027 Weekly Meal Planner and Grocery List - Mink and Paper Studio</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
 
@@ -118,145 +118,211 @@
     font-weight: 600;
   }
 
+  .meta-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .meta-field {
+    border-bottom: 1px solid var(--line-light);
+    padding-bottom: 4px;
+    font-size: 10px;
+    color: var(--ink-muted);
+    letter-spacing: 0.06em;
+  }
+
   .panel {
     background: #FFFDFB;
     border: 1px solid var(--line-light);
     border-left: 3px solid var(--accent-aqua);
     border-radius: 6px;
-    padding: 10px 12px;
+    padding: 9px 11px;
   }
   .panel-title {
-    font-size: 9.5px;
+    font-size: 9px;
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--accent-aqua-deep);
-    margin-bottom: 7px;
+    margin-bottom: 6px;
   }
 
-  /* Page 1: 12-Month Glance + Life Areas */
-  .months-12-grid {
+  /* Page 1: Weekly Meal Grid + Categorized Grocery List */
+  .meal-grocery-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 9px;
-    margin-bottom: 12px;
+    grid-template-columns: 1.28fr 1fr;
+    gap: 12px;
   }
-  .month-card {
+  .meal-table {
     background: #FFFDFB;
     border: 1px solid var(--line-light);
     border-radius: 6px;
     overflow: hidden;
   }
-  .month-card-head {
+  .m-head, .m-row {
+    display: grid;
+    grid-template-columns: 48px repeat(4, 1fr);
+    align-items: stretch;
+  }
+  .m-head {
     background-color: var(--accent-aqua-soft);
+    color: #26494B;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--line-light);
+  }
+  .m-head div, .m-row div {
+    border-right: 1px solid var(--line-light);
+    padding: 5px 6px;
+    min-width: 0;
+  }
+  .m-head div:last-child, .m-row div:last-child { border-right: none; }
+  .m-row {
+    border-bottom: 1px solid var(--line-light);
+    height: 29.2mm;
+  }
+  .m-row:last-child { border-bottom: none; }
+  .m-day {
+    background: #F4F9F9;
     color: #26494B;
     font-size: 9px;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 4px 8px;
-    border-bottom: 1px solid var(--line-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
-  .month-lines div {
+
+  .grocery-col {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .g-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
     border-bottom: 1px solid var(--line-light);
     height: 18px;
   }
-  .month-lines div:last-child { border-bottom: none; }
+  .g-item:last-child { border-bottom: none; }
+  .sq-check {
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--accent-aqua-deep);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
 
-  .areas-grid {
+  /* Page 2: Kitchen Inventory */
+  .inv-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 9px;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
   }
-  .area-line {
+  .inv-lines div {
     border-bottom: 1px solid var(--line-light);
-    height: 20px;
+    height: 22.5px;
   }
-  .area-line:last-child { border-bottom: none; }
+  .inv-lines div:last-child { border-bottom: none; }
 
-  /* Page 2: Goal Breakdown Cards */
-  .goal-card {
+  /* Page 3: Go-To Meals & Recipes */
+  .recipe-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .recipe-card {
     background: #FFFDFB;
     border: 1px solid var(--line-light);
     border-left: 3.5px solid var(--accent-aqua);
     border-radius: 6px;
-    padding: 10px 13px;
-    margin-bottom: 11px;
-  }
-  .goal-card:last-child { margin-bottom: 0; }
-  .goal-top-row {
-    display: grid;
-    grid-template-columns: 1.7fr 1fr;
-    gap: 12px;
-    margin-bottom: 6px;
+    padding: 10px 12px;
   }
   .field-line {
     border-bottom: 1px solid var(--line-light);
     padding-bottom: 3px;
-    font-size: 9px;
+    font-size: 8.5px;
     font-weight: 600;
     letter-spacing: 0.06em;
     color: var(--ink-muted);
-    height: 21px;
+    height: 20px;
     display: flex;
     align-items: flex-end;
+    margin-bottom: 5px;
   }
-  .steps-lines div {
-    border-bottom: 1px solid var(--line-light);
-    height: 19px;
-  }
-
-  /* Page 3: 4 Quarters Reset Grid */
-  .quarters-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 11px;
-  }
-  .q-card {
-    background: #FFFDFB;
-    border: 1px solid var(--line-light);
-    border-radius: 6px;
-    overflow: hidden;
-  }
-  .q-head {
-    background-color: var(--accent-aqua-soft);
-    color: #26494B;
-    font-size: 9.5px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 6px 10px;
-    border-bottom: 1px solid var(--line-light);
-  }
-  .q-body {
-    padding: 9px 11px;
-  }
-  .q-sub {
+  .r-sub {
     font-size: 8.5px;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--accent-aqua-deep);
-    margin: 5px 0 3px;
-  }
-  .q-sub:first-child { margin-top: 0; }
-  .q-lines div {
-    border-bottom: 1px solid var(--line-light);
-    height: 19.5px;
-  }
-
-  /* Page 4: Mid-Year & Year-End Review */
-  .review-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-  .review-two {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    margin: 5px 0 2px;
   }
   .r-lines div {
+    border-bottom: 1px solid var(--line-light);
+    height: 19px;
+  }
+
+  /* Page 4: Monthly Meal Log & Prep */
+  .log-card {
+    background: #FFFDFB;
+    border: 1px solid var(--line-light);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .log-head, .log-row {
+    display: grid;
+    grid-template-columns: 44mm repeat(31, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .log-head {
+    background-color: var(--accent-aqua-soft);
+    color: #26494B;
+    font-size: 7px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--line-light);
+  }
+  .log-head div, .log-row div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid var(--line-light);
+    padding: 4px 0;
+    min-width: 0;
+  }
+  .log-head div:last-child, .log-row div:last-child { border-right: none; }
+  .log-head div:first-child, .log-row div:first-child {
+    justify-content: flex-start;
+    padding-left: 8px;
+    font-size: 8.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+  .log-row {
+    border-bottom: 1px solid var(--line-light);
+    height: 4.6mm;
+  }
+  .log-row:last-child { border-bottom: none; }
+
+  .bottom-two {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 12px;
+  }
+  .prep-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--line-light);
+    height: 22px;
+  }
+  .prep-line:last-child { border-bottom: none; }
+  .note-lines div {
     border-bottom: 1px solid var(--line-light);
     height: 22px;
   }
@@ -273,6 +339,8 @@
 
   @media screen and (max-width: 820px) {
     .page { width: 100%; min-height: auto; padding: 16px 10px; }
+    .log-head, .log-row { grid-template-columns: 64px repeat(31, minmax(0, 1fr)); }
+    .log-row { height: 12px; }
     .toolbar span { display: none; }
   }
 
@@ -306,7 +374,7 @@
 <body>
 
 <div class="toolbar">
-  <span>Export 2027 Goals & Quarterly PDF:</span>
+  <span>Export 2027 Meal & Grocery PDF:</span>
   <button id="btn-a4" class="active" onclick="printSize('A4')">1. Save A4 PDF</button>
   <button id="btn-letter" onclick="printSize('Letter')">2. Save US Letter PDF</button>
 </div>
@@ -315,21 +383,27 @@
 
 <script id="dynamic-page-size"></script>
 <script>
-  const baseTitle = 'Minimalist 2027 Yearly Goals and Quarterly Reset Planner - Mink and Paper Studio';
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const areas = [
-    'Career and Work',
-    'Money and Savings',
-    'Health and Energy',
-    'Home and Routine',
-    'Family and Relationships',
-    'Learning and Personal Joy'
+  const baseTitle = 'Minimalist 2027 Weekly Meal Planner and Grocery List - Mink and Paper Studio';
+  const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const groceryCats = [
+    { title: 'Produce', rows: 5 },
+    { title: 'Protein and Seafood', rows: 4 },
+    { title: 'Dairy and Eggs', rows: 3 },
+    { title: 'Pantry and Dry Goods', rows: 4 },
+    { title: 'Household and Extras', rows: 3 }
   ];
-  const quarters = [
-    { label: 'Q1 · Jan – Mar 2027', sub1: 'Top Focus Areas', sub2: 'Key Actions and Check-In' },
-    { label: 'Q2 · Apr – Jun 2027', sub1: 'Top Focus Areas', sub2: 'Key Actions and Check-In' },
-    { label: 'Q3 · Jul – Sep 2027', sub1: 'Top Focus Areas', sub2: 'Key Actions and Check-In' },
-    { label: 'Q4 · Oct – Dec 2027', sub1: 'Top Focus Areas', sub2: 'Key Actions and Check-In' }
+  const invSections = [
+    { title: 'Fridge Inventory', rows: 9 },
+    { title: 'Freezer Inventory', rows: 9 },
+    { title: 'Pantry and Dry Goods', rows: 9 },
+    { title: 'Restock Soon List', rows: 9 }
+  ];
+  const logRows = [
+    'Home-Cooked',
+    'Takeout / Delivery',
+    'Dining Out',
+    'Meal Prep',
+    'Leftovers / Quick'
   ];
 
   function headerHTML(title, pageNum) {
@@ -353,108 +427,139 @@
   function renderPlanner() {
     const container = document.getElementById('planner-container');
 
-    // Page 1: 12-Month Glance + Life Areas
-    const monthCardsHTML = months.map(m => `
-      <div class="month-card">
-        <div class="month-card-head">${m} 2027</div>
-        <div class="month-lines"><div></div><div></div></div>
+    // Page 1: Weekly Meal Planner & Categorized Grocery List
+    const mealRowsHTML = days.map(d => `
+      <div class="m-row">
+        <div class="m-day">${d}</div>
+        <div></div><div></div><div></div><div></div>
       </div>
     `).join('');
 
-    const areasHTML = areas.map(a => `
-      <div class="panel">
-        <div class="panel-title">${a}</div>
-        <div class="area-line"></div>
-        <div class="area-line"></div>
-      </div>
-    `).join('');
+    const groceryHTML = groceryCats.map(cat => {
+      const items = Array.from({ length: cat.rows }, () => `<div class="g-item"><span class="sq-check"></span></div>`).join('');
+      return `
+        <div class="panel">
+          <div class="panel-title">${cat.title}</div>
+          ${items}
+        </div>
+      `;
+    }).join('');
 
     const p1 = `
       <div class="page">
         <div>
-          ${headerHTML('2027 Year at a Glance', 1)}
-          <div class="months-12-grid">${monthCardsHTML}</div>
-          <div class="areas-grid">${areasHTML}</div>
+          ${headerHTML('Weekly Meal and Grocery Plan', 1)}
+          <div class="meta-strip">
+            <div class="meta-field">WEEK OF:</div>
+            <div class="meta-field">GROCERY SHOP DAY:</div>
+          </div>
+          <div class="meal-grocery-grid">
+            <div class="meal-table">
+              <div class="m-head">
+                <div>Day</div>
+                <div>Breakfast</div>
+                <div>Lunch</div>
+                <div>Dinner</div>
+                <div>Snacks</div>
+              </div>
+              ${mealRowsHTML}
+            </div>
+            <div class="grocery-col">${groceryHTML}</div>
+          </div>
         </div>
         ${footerHTML()}
       </div>
     `;
 
-    // Page 2: 4 Goal Breakdown Cards
-    const goalCardsHTML = [1, 2, 3, 4].map(n => `
-      <div class="goal-card">
-        <div class="goal-top-row">
-          <div class="field-line">GOAL 0${n}:</div>
-          <div class="field-line">TARGET MONTH:</div>
+    // Page 2: Fridge, Freezer & Pantry Inventory
+    const invHTML = invSections.map(sec => {
+      const lines = Array.from({ length: sec.rows }, () => `<div></div>`).join('');
+      return `
+        <div class="panel">
+          <div class="panel-title">${sec.title}</div>
+          <div class="inv-lines">${lines}</div>
         </div>
-        <div class="field-line" style="margin-bottom:6px;">WHY THIS MATTERS:</div>
-        <div class="steps-lines">
-          <div></div><div></div><div></div>
-        </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
 
     const p2 = `
       <div class="page">
         <div>
-          ${headerHTML('2027 Goal Breakdown Plan', 2)}
-          ${goalCardsHTML}
+          ${headerHTML('Kitchen and Pantry Inventory', 2)}
+          <div class="meta-strip">
+            <div class="meta-field">UPDATED DATE:</div>
+            <div class="meta-field">USE FIRST / EXPIRING SOON:</div>
+          </div>
+          <div class="inv-grid">${invHTML}</div>
+          <div class="panel">
+            <div class="panel-title">Kitchen Notes and Portion Reminders</div>
+            <div class="inv-lines"><div></div><div></div></div>
+          </div>
         </div>
         ${footerHTML()}
       </div>
     `;
 
-    // Page 3: 90-Day Quarterly Reset
-    const qCardsHTML = quarters.map(q => `
-      <div class="q-card">
-        <div class="q-head">${q.label}</div>
-        <div class="q-body">
-          <div class="q-sub">${q.sub1}</div>
-          <div class="q-lines"><div></div><div></div></div>
-          <div class="q-sub">${q.sub2}</div>
-          <div class="q-lines"><div></div><div></div><div></div><div></div></div>
-        </div>
+    // Page 3: Go-To Meals & Favorite Recipes
+    const recipeCardsHTML = [1, 2, 3, 4].map(n => `
+      <div class="recipe-card">
+        <div class="field-line">MEAL 0${n} NAME:</div>
+        <div class="field-line">PREP / COOK TIME:</div>
+        <div class="r-sub">Key Ingredients</div>
+        <div class="r-lines"><div></div><div></div><div></div></div>
+        <div class="r-sub">Steps and Notes</div>
+        <div class="r-lines"><div></div><div></div><div></div></div>
       </div>
     `).join('');
 
     const p3 = `
       <div class="page">
         <div>
-          ${headerHTML('90-Day Quarterly Reset', 3)}
-          <div class="quarters-grid">${qCardsHTML}</div>
+          ${headerHTML('Go-To Meals and Recipes', 3)}
+          <div class="recipe-grid">${recipeCardsHTML}</div>
         </div>
         ${footerHTML()}
       </div>
     `;
 
-    // Page 4: Mid-Year & Year-End Review
+    // Page 4: Monthly Meal Log & Prep Checklist
+    const dayNums = Array.from({ length: 31 }, (_, i) => `<div>${i + 1}</div>`).join('');
+    const logGridHTML = logRows.map(label => {
+      const cells = Array.from({ length: 31 }, () => `<div></div>`).join('');
+      return `
+        <div class="log-row">
+          <div>${label}</div>
+          ${cells}
+        </div>
+      `;
+    }).join('');
+
+    const prepItems = Array.from({ length: 6 }, () => `<div class="prep-line"><span class="sq-check"></span></div>`).join('');
+    const mealNotes = Array.from({ length: 6 }, () => `<div></div>`).join('');
+
     const p4 = `
       <div class="page">
         <div>
-          ${headerHTML('Mid-Year and Year-End Review', 4)}
-          <div class="review-grid">
-            <div class="panel">
-              <div class="panel-title">Mid-Year Check-In · June / July 2027</div>
-              <div class="review-two">
-                <div>
-                  <div class="field-line">WHAT IS WORKING WELL:</div>
-                  <div class="r-lines"><div></div><div></div><div></div></div>
-                </div>
-                <div>
-                  <div class="field-line">WHAT TO ADJUST FOR SECOND HALF:</div>
-                  <div class="r-lines"><div></div><div></div><div></div></div>
-                </div>
-              </div>
+          ${headerHTML('Monthly Meal Log and Prep', 4)}
+          <div class="meta-strip">
+            <div class="meta-field">MONTH:</div>
+            <div class="meta-field">MONTHLY FOOD FOCUS:</div>
+          </div>
+          <div class="log-card">
+            <div class="log-head">
+              <div>TRACKER</div>
+              ${dayNums}
             </div>
-
+            ${logGridHTML}
+          </div>
+          <div class="bottom-two">
             <div class="panel">
-              <div class="panel-title">2027 Year-End Highlights and Wins</div>
-              <div class="r-lines"><div></div><div></div><div></div><div></div></div>
+              <div class="panel-title">Weekend Prep Checklist</div>
+              ${prepItems}
             </div>
-
             <div class="panel">
-              <div class="panel-title">Gratitude and Carry Forward to Next Year</div>
-              <div class="r-lines"><div></div><div></div><div></div><div></div></div>
+              <div class="panel-title">Cravings, Favorites and Notes</div>
+              <div class="note-lines">${mealNotes}</div>
             </div>
           </div>
         </div>
