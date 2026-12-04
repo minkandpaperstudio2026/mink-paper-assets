@@ -72,7 +72,7 @@
     width: var(--page-w);
     min-height: var(--page-h);
     background-color: var(--bg-cream);
-    padding: 11mm 11mm 10mm;
+    padding: 10.5mm 11mm 9.5mm;
     box-shadow: 0 8px 24px rgba(0,0,0,0.08);
     display: flex;
     flex-direction: column;
@@ -92,36 +92,36 @@
     flex: 1;
   }
 
-  /* ~1/5 page semi-transparent faceless single-line cat art */
+  /* ~1/5 page semi-transparent smooth single-stroke cat art overlapping cleanly */
   .cat-art-bg {
     position: absolute;
     width: 92mm;
     height: 92mm;
-    opacity: 0.25;
+    opacity: 0.24;
     pointer-events: none;
-    z-index: 1;
+    z-index: 5;
   }
   .cat-art-bg svg {
     width: 100%;
     height: 100%;
     display: block;
   }
-  .cat-pos-1 { right: 8mm; bottom: 14mm; }
-  .cat-pos-2 { left: 10mm; bottom: 12mm; }
-  .cat-pos-3 { right: 10mm; bottom: 13mm; }
-  .cat-pos-4 { left: 9mm; bottom: 13mm; }
+  .cat-pos-1 { right: 8mm; bottom: 13mm; }
+  .cat-pos-2 { left: 10mm; bottom: 11mm; }
+  .cat-pos-3 { right: 10mm; bottom: 12mm; }
+  .cat-pos-4 { left: 9mm; bottom: 12mm; }
 
   .top-bar {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    padding: 2px 2px 10px;
+    padding: 2px 2px 9px;
     border-bottom: 1.5px solid var(--accent-yellow);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .page-title {
     font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 28px;
+    font-size: 27px;
     font-weight: 600;
     line-height: 1.05;
     color: var(--ink-dark);
@@ -147,11 +147,11 @@
   }
 
   .panel {
-    background: rgba(255, 253, 251, 0.84);
+    background: #FFFDFB;
     border: 1px solid var(--line-light);
     border-left: 3px solid var(--accent-yellow);
     border-radius: 6px;
-    padding: 10px 12px;
+    padding: 9px 12px;
   }
   .panel-title {
     font-size: 9.5px;
@@ -159,14 +159,14 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--accent-yellow-deep);
-    margin-bottom: 7px;
+    margin-bottom: 6px;
   }
 
   .meta-strip {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .meta-field {
     border-bottom: 1px solid var(--line-light);
@@ -181,11 +181,11 @@
     display: grid;
     grid-template-columns: 1.45fr 1fr;
     gap: 10px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .p-line {
     border-bottom: 1px solid var(--line-light);
-    height: 20px;
+    height: 24px;
     font-size: 9px;
     color: var(--ink-muted);
     display: flex;
@@ -196,10 +196,10 @@
   .months-12-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 9px;
+    gap: 8px;
   }
   .month-card {
-    background: rgba(255, 253, 251, 0.85);
+    background: #FFFDFB;
     border: 1px solid var(--line-light);
     border-radius: 6px;
     overflow: hidden;
@@ -207,26 +207,26 @@
   .month-card-head {
     background-color: var(--accent-yellow-soft);
     color: #5E430D;
-    font-size: 9px;
+    font-size: 8.8px;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    padding: 4px 8px;
+    padding: 3.5px 8px;
     border-bottom: 1px solid var(--line-light);
   }
   .month-lines div {
     border-bottom: 1px solid var(--line-light);
-    height: 18px;
+    height: 21px;
   }
   .month-lines div:last-child { border-bottom: none; }
 
   /* Page 2 */
   .log-card {
-    background: rgba(255, 253, 251, 0.85);
+    background: #FFFDFB;
     border: 1px solid var(--line-light);
     border-radius: 6px;
     overflow: hidden;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .log-head, .log-row {
     display: grid;
@@ -245,7 +245,7 @@
     align-items: center;
     justify-content: center;
     border-right: 1px solid var(--line-light);
-    padding: 4px 0;
+    padding: 3.5px 0;
     min-width: 0;
   }
   .log-head div:last-child, .log-row div:last-child { border-right: none; }
@@ -258,7 +258,7 @@
   }
   .log-row {
     border-bottom: 1px solid var(--line-light);
-    height: 4.6mm;
+    height: 4.3mm;
   }
   .log-row:last-child { border-bottom: none; }
 
@@ -267,18 +267,19 @@
     grid-template-columns: 1fr 1fr;
     gap: 12px;
   }
-  .note-lines div {
+  .note-lines-p2 div {
     border-bottom: 1px solid var(--line-light);
-    height: 22px;
+    height: 25px;
   }
+  .note-lines-p2 div:last-child { border-bottom: none; }
 
   /* Page 3 */
   .table-card {
-    background: rgba(255, 253, 251, 0.85);
+    background: #FFFDFB;
     border: 1px solid var(--line-light);
     border-radius: 6px;
     overflow: hidden;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .t-head, .t-row {
     display: grid;
@@ -295,30 +296,47 @@
     border-bottom: 1px solid var(--line-light);
   }
   .t-head div, .t-row div {
-    padding: 5.5px 7px;
+    padding: 5px 7px;
     border-right: 1px solid var(--line-light);
     font-size: 9.5px;
   }
   .t-head div:last-child, .t-row div:last-child { border-right: none; }
   .t-row {
     border-bottom: 1px solid var(--line-light);
-    height: 8.6mm;
+    height: 7.4mm;
   }
   .t-row:last-child { border-bottom: none; }
+
+  .note-lines-p3 div {
+    border-bottom: 1px solid var(--line-light);
+    height: 26px;
+  }
+  .note-lines-p3 div:last-child { border-bottom: none; }
 
   /* Page 4 */
   .sitter-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 12px;
+    gap: 10px;
+    margin-bottom: 10px;
   }
+  .note-lines-p4-box div {
+    border-bottom: 1px solid var(--line-light);
+    height: 23.5px;
+  }
+  .note-lines-p4-box div:last-child { border-bottom: none; }
+
+  .note-lines-p4-wide div {
+    border-bottom: 1px solid var(--line-light);
+    height: 25px;
+  }
+  .note-lines-p4-wide div:last-child { border-bottom: none; }
 
   .footer {
     position: relative;
     z-index: 2;
     margin-top: auto;
-    padding-top: 10px;
+    padding-top: 9px;
     display: flex;
     justify-content: space-between;
     font-size: 9px;
@@ -385,36 +403,28 @@
     'Medication / Care'
   ];
 
-  // Faceless, graceful single-line contour cat illustrations (~1/5 page, semi-transparent)
-  const gracefulSittingCat = `
-    <svg viewBox="0 0 240 240" fill="none" stroke="#8F6E29" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M84 196 C66 196 62 166 72 128 C80 98 92 84 90 62 L84 36 L105 52 C116 50 128 53 136 58 L152 40 L146 68 C154 84 156 120 148 158 C142 184 126 196 84 196 Z"/>
-      <path d="M148 170 C174 178 198 156 190 120 C184 92 164 96 170 122 C174 138 188 134 190 122"/>
-      <path d="M88 188 C94 166 112 156 124 168 C132 176 128 192 114 196"/>
+  // Single continuous smooth Bezier path per cat (no sharp corners, no face features)
+  const smoothCat1 = `
+    <svg viewBox="0 0 240 240" fill="none" stroke="#8F6E29" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M84 196 C62 194 58 158 70 118 C78 92 88 76 86 58 C84 44 92 38 98 48 C108 46 120 48 128 52 C134 40 144 44 142 60 C150 78 152 118 144 156 C138 182 122 196 98 194 C90 194 84 188 88 176 C92 162 110 156 120 168 C128 178 122 192 108 194 C132 194 156 188 174 172 C194 154 198 118 184 98 C174 84 160 92 168 112 C174 126 188 120 186 106"/>
     </svg>
   `;
 
-  const gracefulStretchCat = `
-    <svg viewBox="0 0 240 240" fill="none" stroke="#8F6E29" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M26 174 L68 172 L88 128 C104 98 138 96 164 118 C178 130 182 152 180 174 L166 174 L162 144 L106 144 L84 174"/>
-      <path d="M84 130 L74 102 L96 112 C106 108 116 110 124 114 L136 98 L132 124"/>
-      <path d="M172 118 C186 88 212 80 214 106 C216 124 198 130 188 120"/>
+  const smoothCat2 = `
+    <svg viewBox="0 0 240 240" fill="none" stroke="#8F6E29" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 176 C44 174 62 172 72 166 C82 132 104 102 134 102 C160 102 176 122 178 154 C180 168 172 176 164 174 C158 172 158 156 154 146 C136 144 116 144 102 148 C94 162 86 174 76 176 C84 150 86 128 82 114 C78 102 88 96 94 106 C104 104 114 106 122 110 C128 98 138 102 134 118 C150 116 168 114 178 112 C192 86 212 82 214 104 C216 122 198 128 188 118"/>
     </svg>
   `;
 
-  const gracefulPoisedCat = `
-    <svg viewBox="0 0 240 240" fill="none" stroke="#8F6E29" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M54 188 C78 188 94 166 106 130 C116 100 128 82 132 56 L126 30 L148 46 C164 48 178 58 180 72 C182 86 166 94 154 90 C144 114 146 152 136 188 L54 188 Z"/>
-      <path d="M138 178 C168 186 196 168 194 138 C192 112 170 108 166 126"/>
-      <path d="M88 164 C96 140 118 134 128 152"/>
+  const smoothCat3 = `
+    <svg viewBox="0 0 240 240" fill="none" stroke="#8F6E29" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M52 188 C76 188 92 164 104 126 C112 100 122 82 126 60 C124 44 134 38 140 50 C156 50 172 58 176 70 C180 82 166 90 152 86 C142 112 144 150 134 188 C158 192 188 182 194 154 C200 128 182 106 168 114 C158 120 164 136 176 132 C184 130 188 120 184 112"/>
     </svg>
   `;
 
-  const gracefulCurledCat = `
-    <svg viewBox="0 0 240 240" fill="none" stroke="#8F6E29" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M46 166 C40 118 82 86 134 90 C178 94 202 128 192 162 C182 184 134 188 98 182 C68 178 52 174 46 166 Z"/>
-      <path d="M66 132 L60 102 L82 114 C94 110 106 112 116 116 L128 102 L124 130"/>
-      <path d="M122 162 C146 168 168 158 176 140"/>
+  const smoothCat4 = `
+    <svg viewBox="0 0 240 240" fill="none" stroke="#8F6E29" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M46 166 C40 120 78 90 128 92 C170 94 196 124 188 156 C180 180 134 184 96 178 C66 174 52 172 46 166 C54 152 62 138 66 124 C62 110 72 104 78 114 C88 110 100 112 110 116 C118 104 128 110 122 126 C132 146 156 154 174 142 C182 136 182 126 174 124"/>
     </svg>
   `;
 
@@ -442,13 +452,13 @@
     const monthCardsHTML = months.map(m => `
       <div class="month-card">
         <div class="month-card-head">${m} 2027</div>
-        <div class="month-lines"><div></div><div></div></div>
+        <div class="month-lines"><div></div><div></div><div></div></div>
       </div>
     `).join('');
 
     const p1 = `
       <div class="page">
-        <div class="cat-art-bg cat-pos-1">${gracefulSittingCat}</div>
+        <div class="cat-art-bg cat-pos-1">${smoothCat1}</div>
         <div class="page-content">
           ${headerHTML('2027 Cat Care Overview', 1)}
           <div class="profile-grid">
@@ -486,7 +496,7 @@
 
     const p2 = `
       <div class="page">
-        <div class="cat-art-bg cat-pos-2">${gracefulStretchCat}</div>
+        <div class="cat-art-bg cat-pos-2">${smoothCat2}</div>
         <div class="page-content">
           ${headerHTML('Monthly Feeding and Litter Log', 2)}
           <div class="meta-strip">
@@ -503,11 +513,11 @@
           <div class="two-col">
             <div class="panel">
               <div class="panel-title">Diet, Treats and Supplement Notes</div>
-              <div class="note-lines"><div></div><div></div><div></div><div></div><div></div></div>
+              <div class="note-lines-p2"><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
             </div>
             <div class="panel">
               <div class="panel-title">Appetite, Litter and Mood Observations</div>
-              <div class="note-lines"><div></div><div></div><div></div><div></div><div></div></div>
+              <div class="note-lines-p2"><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
             </div>
           </div>
         </div>
@@ -515,13 +525,13 @@
       </div>
     `;
 
-    const vetRows = Array.from({ length: 14 }, () => `
+    const vetRows = Array.from({ length: 13 }, () => `
       <div class="t-row"><div></div><div></div><div></div><div></div><div></div></div>
     `).join('');
 
     const p3 = `
       <div class="page">
-        <div class="cat-art-bg cat-pos-3">${gracefulPoisedCat}</div>
+        <div class="cat-art-bg cat-pos-3">${smoothCat3}</div>
         <div class="page-content">
           ${headerHTML('Vet Visits and Health Log', 3)}
           <div class="meta-strip">
@@ -540,7 +550,7 @@
           </div>
           <div class="panel">
             <div class="panel-title">Health Observations and Questions for Next Visit</div>
-            <div class="note-lines"><div></div><div></div><div></div><div></div></div>
+            <div class="note-lines-p3"><div></div><div></div><div></div><div></div><div></div><div></div></div>
           </div>
         </div>
         ${footerHTML()}
@@ -549,7 +559,7 @@
 
     const p4 = `
       <div class="page">
-        <div class="cat-art-bg cat-pos-4">${gracefulCurledCat}</div>
+        <div class="cat-art-bg cat-pos-4">${smoothCat4}</div>
         <div class="page-content">
           ${headerHTML('Cat Sitter and Routine Guide', 4)}
           <div class="meta-strip">
@@ -559,24 +569,24 @@
           <div class="sitter-grid">
             <div class="panel">
               <div class="panel-title">Morning and Evening Feeding</div>
-              <div class="note-lines"><div></div><div></div><div></div><div></div><div></div></div>
+              <div class="note-lines-p4-box"><div></div><div></div><div></div><div></div><div></div><div></div></div>
             </div>
             <div class="panel">
               <div class="panel-title">Water, Treats and Supplements</div>
-              <div class="note-lines"><div></div><div></div><div></div><div></div><div></div></div>
+              <div class="note-lines-p4-box"><div></div><div></div><div></div><div></div><div></div><div></div></div>
             </div>
             <div class="panel">
               <div class="panel-title">Litter Box and Cleaning Routine</div>
-              <div class="note-lines"><div></div><div></div><div></div><div></div><div></div></div>
+              <div class="note-lines-p4-box"><div></div><div></div><div></div><div></div><div></div><div></div></div>
             </div>
             <div class="panel">
               <div class="panel-title">Playtime, Hiding Spots and Habits</div>
-              <div class="note-lines"><div></div><div></div><div></div><div></div><div></div></div>
+              <div class="note-lines-p4-box"><div></div><div></div><div></div><div></div><div></div><div></div></div>
             </div>
           </div>
           <div class="panel">
             <div class="panel-title">Home Notes, Vet Authorization and Reminders</div>
-            <div class="note-lines"><div></div><div></div><div></div><div></div></div>
+            <div class="note-lines-p4-wide"><div></div><div></div><div></div><div></div><div></div><div></div></div>
           </div>
         </div>
         ${footerHTML()}
